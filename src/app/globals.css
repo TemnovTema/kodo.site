@@ -1,26 +1,750 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --kodo-bg: #060608;
+  --kodo-surface: #0e0e12;
+  --kodo-elevated: #14141a;
+  --kodo-ink: #0a0a0e;
+  --kodo-border: rgba(255, 255, 255, 0.07);
+  --kodo-muted: #8b9099;
+  --kodo-fg: #eef0f4;
+  --kodo-accent-blue: #6087c2;
+  --kodo-accent-green: #5b894b;
+  --kodo-accent-yellow: #b49f00;
+  --kodo-accent-purple: #a2649d;
+  --kodo-glass: rgba(255, 255, 255, 0.055);
+  --kodo-glass-border: rgba(255, 255, 255, 0.1);
+  --kodo-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  --kodo-glow-blue: rgba(96, 135, 194, 0.12);
+  --kodo-glow-purple: rgba(162, 100, 157, 0.1);
+
+  /* Типографика продукта (эталон — Главная) */
+  --kodo-text-h1: 2.125rem;
+  --kodo-text-h1-sm: 2.25rem;
+  --kodo-text-h2: 1.5rem;
+  --kodo-text-h2-sm: 1.875rem;
+  --kodo-text-h3: 1.125rem;
+  --kodo-text-h3-sm: 1.1875rem;
+  --kodo-text-p: 1rem;
+  --kodo-text-meta: 0.8125rem;
+  --kodo-text-figure: 2.5rem;
+  --kodo-text-figure-sm: 2.75rem;
+
+  /* UI tokens: unified primitive scale */
+  --kodo-radius-lg: 1.25rem;
+  --kodo-radius-md: 1rem;
+  --kodo-radius-control: 0.75rem;
+  --kodo-radius-pill: 9999px;
+
+  --kodo-border-outer: rgba(255, 255, 255, 0.055);
+  --kodo-border-control: rgba(255, 255, 255, 0.06);
+  --kodo-divider-soft: rgba(255, 255, 255, 0.038);
+
+  --kodo-surface-top: rgba(255, 255, 255, 0.034);
+  --kodo-surface-mid: rgba(255, 255, 255, 0.014);
+  --kodo-surface-bottom: rgba(8, 8, 11, 0.98);
+  --kodo-surface-plain: rgba(255, 255, 255, 0.026);
+
+  --kodo-control-focus-ring: rgba(96, 135, 194, 0.2);
+  --kodo-control-focus-border: rgba(96, 135, 194, 0.3);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-kodo-bg: var(--kodo-bg);
+  --color-kodo-surface: var(--kodo-surface);
+  --color-kodo-elevated: var(--kodo-elevated);
+  --color-kodo-ink: var(--kodo-ink);
+  --color-kodo-border: var(--kodo-border);
+  --color-kodo-muted: var(--kodo-muted);
+  --color-kodo-fg: var(--kodo-fg);
+  --color-kodo-blue: var(--kodo-accent-blue);
+  --color-kodo-green: var(--kodo-accent-green);
+  --color-kodo-yellow: var(--kodo-accent-yellow);
+  --color-kodo-purple: var(--kodo-accent-purple);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--kodo-bg);
+  color: var(--kodo-fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--kodo-accent-blue) 42%, transparent);
+  color: var(--kodo-fg);
+}
+
+@layer utilities {
+  .ui-radius-lg {
+    border-radius: var(--kodo-radius-lg);
+  }
+
+  .ui-radius-md {
+    border-radius: var(--kodo-radius-md);
+  }
+
+  .ui-radius-control {
+    border-radius: var(--kodo-radius-control);
+  }
+
+  .ui-radius-pill {
+    border-radius: var(--kodo-radius-pill);
+  }
+
+  .ui-surface-card {
+    background: linear-gradient(
+      180deg,
+      var(--kodo-surface-top) 0%,
+      var(--kodo-surface-mid) 42%,
+      var(--kodo-surface-bottom) 100%
+    );
+    border: 1px solid var(--kodo-border-outer);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.022);
+  }
+
+  .ui-surface-control {
+    background: var(--kodo-surface-plain);
+    border: 1px solid var(--kodo-border-control);
+  }
+
+  .ui-divider-soft {
+    border-color: var(--kodo-divider-soft);
+  }
+
+  .ui-focus-control {
+    outline: none;
+  }
+
+  .ui-focus-control:focus-visible {
+    border-color: var(--kodo-control-focus-border);
+    box-shadow: 0 0 0 2px var(--kodo-control-focus-ring);
+  }
+
+  .glass-panel {
+    background: var(--kodo-glass);
+    border: 1px solid var(--kodo-glass-border);
+    /* Чуть легче, чем 14px: меньше нагрузка на композитинг при скролле */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  }
+
+  .kodo-panel {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: var(--kodo-shadow), 0 0 0 1px rgba(0, 0, 0, 0.35) inset;
+  }
+
+  .kodo-panel-accent {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .kodo-panel-accent::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(96, 135, 194, 0.45),
+      rgba(162, 100, 157, 0.25),
+      rgba(255, 255, 255, 0.06)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .kodo-ambient {
+    background:
+      radial-gradient(900px 500px at 12% -10%, var(--kodo-glow-purple), transparent 55%),
+      radial-gradient(700px 420px at 88% 0%, var(--kodo-glow-blue), transparent 50%),
+      radial-gradient(600px 400px at 50% 100%, rgba(91, 137, 75, 0.06), transparent 45%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /** Переносы: «pretty» для связного текста (RU/EN), без влияния на моноширинный ввод */
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .kodo-grid-bg {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  .kodo-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+
+  /* Нижний strip hero: тихий hover (только fine pointer + hover-capable) */
+  .hero-pillar-cue {
+    cursor: default;
+    transform: translateZ(0);
+    transition:
+      opacity 280ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 639.98px) {
+    .hero-pillar-cue {
+      opacity: 1;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .hero-pillar-cue {
+      opacity: 0.72;
+    }
+  }
+
+  @media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+    .hero-pillar-cue:hover {
+      opacity: 1;
+      transform: scale(1.03);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-pillar-cue {
+      transition: none;
+    }
+    .hero-pillar-cue:hover {
+      transform: none;
+    }
+  }
+
+  /* —— Product UI: одна система, тёмный премиум, контраст и фокус —— */
+  .product-canvas {
+    min-width: 0;
+    overflow-x: clip;
+    background-color: var(--kodo-bg);
+    background-image:
+      radial-gradient(980px 520px at 12% -12%, rgba(162, 100, 157, 0.075), transparent 54%),
+      radial-gradient(760px 460px at 94% 4%, rgba(96, 135, 194, 0.065), transparent 52%),
+      radial-gradient(600px 380px at 50% 108%, rgba(91, 137, 75, 0.04), transparent 48%);
+  }
+
+  .product-page {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-top: 2.125rem;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .product-page {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-top: 2.375rem;
+      padding-bottom: 4rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-page {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .product-page {
+      padding-left: 3rem;
+      padding-right: 3rem;
+      padding-top: 2.625rem;
+      padding-bottom: 4.5rem;
+    }
+  }
+
+  @media (min-width: 1536px) {
+    .product-page {
+      padding-left: 3.5rem;
+      padding-right: 3.5rem;
+      padding-top: 2.875rem;
+      padding-bottom: 5rem;
+    }
+  }
+
+  /* Якорь шапки: выравнивание с сеткой контента */
+  .product-page-head {
+    margin-bottom: 0;
+  }
+
+  /* —— Kodo text system: H1 / H2 / H3 / P / META (+ eyebrow, figure) — эталон: Главная —— */
+  .kodo-h1,
+  .product-page-title {
+    font-size: var(--kodo-text-h1);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--kodo-fg);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .kodo-h1,
+    .product-page-title {
+      font-size: var(--kodo-text-h1-sm);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .product-page-title {
+      font-size: clamp(2.45rem, 1.82rem + 0.85vw, 2.8rem);
+      line-height: 1.14;
+    }
+  }
+
+  .kodo-h2 {
+    font-size: var(--kodo-text-h2);
+    font-weight: 600;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: var(--kodo-fg);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .kodo-h2 {
+      font-size: var(--kodo-text-h2-sm);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .kodo-h2 {
+      font-size: clamp(1.95rem, 1.46rem + 0.56vw, 2.2rem);
+      line-height: 1.2;
+    }
+  }
+
+  /* Всегда в паре с .kodo-h2 — только отступы и ширина */
+  .product-hero-title {
+    margin-top: 1.125rem;
+    max-width: min(42rem, 52ch);
+    text-wrap: balance;
+  }
+
+  .kodo-h3,
+  .product-section-title,
+  .home-section-title,
+  .home-section-label {
+    font-size: var(--kodo-text-h3);
+    font-weight: 600;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--kodo-fg);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 640px) {
+    .kodo-h3,
+    .product-section-title,
+    .home-section-title,
+    .home-section-label {
+      font-size: var(--kodo-text-h3-sm);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .kodo-h3,
+    .product-section-title,
+    .home-section-title,
+    .home-section-label {
+      font-size: clamp(1.24rem, 1.05rem + 0.22vw, 1.34rem);
+      line-height: 1.24;
+    }
+  }
+
+  .kodo-p,
+  .product-body,
+  .product-support,
+  .product-section-intro,
+  .home-section-intro {
+    font-size: var(--kodo-text-p);
+    line-height: 1.56;
+    color: color-mix(in oklab, var(--kodo-muted) 94%, var(--kodo-fg));
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 1280px) {
+    .product-support,
+    .product-section-intro,
+    .home-section-intro {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+    }
+  }
+
+  /* Моноширинный ввод: без pretty — иначе переносы ведут себя непредсказуемо */
+  textarea.kodo-p {
+    text-wrap: wrap;
+  }
+
+  /**
+   * Тело карточек (статьи, хаб «Задачи», списки сценариев/кода):
+   * у́же мера, чуть плотнее интерлиньяж, pretty — меньше «висячих» служебных слов.
+   */
+  .kodo-card-copy {
+    font-size: var(--kodo-text-p);
+    line-height: 1.5;
+    max-width: min(100%, 34ch);
+    text-wrap: pretty;
+    color: color-mix(in oklab, var(--kodo-muted) 94%, var(--kodo-fg));
+  }
+
+  .kodo-card-copy--secondary {
+    color: color-mix(in oklab, var(--kodo-muted) 90%, var(--kodo-fg));
+  }
+
+  .product-support {
+    margin-top: 0.625rem;
+    max-width: min(40rem, 58ch);
+  }
+
+  .product-section-intro,
+  .home-section-intro {
+    margin-top: 0.45rem;
+    max-width: min(40rem, 58ch);
+    color: color-mix(in oklab, var(--kodo-muted) 92%, transparent);
+  }
+
+  .kodo-meta,
+  .product-meta,
+  .product-meta-quiet {
+    font-size: var(--kodo-text-meta);
+    line-height: 1.48;
+    font-weight: 400;
+    text-wrap: pretty;
+  }
+
+  .product-meta {
+    color: color-mix(in oklab, var(--kodo-muted) 93%, transparent);
+  }
+
+  .product-meta-quiet {
+    color: color-mix(in oklab, var(--kodo-muted) 86%, transparent);
+  }
+
+  /* Подпись-eyebrow: тот же META + акцент бренда */
+  .kodo-eyebrow,
+  .product-eyebrow {
+    font-size: var(--kodo-text-meta);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    color: color-mix(in oklab, var(--kodo-accent-purple) 72%, var(--kodo-muted));
+    text-wrap: balance;
+  }
+
+  /* Крупная цифра в карточке «Ритм» — не H2, но одна шкала */
+  .kodo-figure {
+    font-size: var(--kodo-text-figure);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: color-mix(in oklab, var(--kodo-fg) 92%, transparent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 640px) {
+    .kodo-figure {
+      font-size: var(--kodo-text-figure-sm);
+    }
+  }
+
+  /* Мета в статьях: спокойный outline, редакционный тон */
+  .kodo-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: color-mix(in oklab, var(--kodo-surface) 55%, transparent);
+    padding: 0.2rem 0.65rem;
+    font-size: var(--kodo-text-meta);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: color-mix(in oklab, var(--kodo-muted) 88%, var(--kodo-fg));
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    text-wrap: nowrap;
+  }
+
+  .article-prose p + p {
+    margin-top: 1.25rem;
+  }
+
+  .article-prose p {
+    font-size: var(--kodo-text-p);
+    line-height: 1.66;
+    color: color-mix(in oklab, var(--kodo-muted) 94%, var(--kodo-fg));
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .article-prose .article-lead {
+    font-size: calc(var(--kodo-text-p) * 1.04);
+    line-height: 1.65;
+    color: color-mix(in oklab, var(--kodo-muted) 88%, var(--kodo-fg));
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
+  }
+
+  .article-prose .article-lead + p {
+    margin-top: 1.25rem;
+  }
+
+  .article-prose section .kodo-h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .article-prose section .kodo-h2 + p {
+    margin-top: 0;
+  }
+
+  .article-prose .article-closing {
+    font-size: var(--kodo-text-p);
+    line-height: 1.66;
+    font-style: italic;
+    color: color-mix(in oklab, var(--kodo-muted) 92%, var(--kodo-fg));
+    text-wrap: pretty;
+    orphans: 2;
+    widows: 2;
+  }
+
+  /** Редакционная мера для лонгрида: чуть уже «2xl», стабильнее последняя строка */
+  .article-prose {
+    max-width: min(42rem, 62ch);
+  }
+
+  /* Шаг между секциями: плотный премиум-ритм */
+  .product-section {
+    margin-top: 2.5rem;
+  }
+
+  @media (min-width: 1280px) {
+    .product-section {
+      margin-top: 3rem;
+    }
+  }
+
+  .product-section-lg {
+    margin-top: 2.875rem;
+  }
+
+  @media (min-width: 640px) {
+    .product-section-lg {
+      margin-top: 3rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .product-section-lg {
+      margin-top: 3.5rem;
+    }
+  }
+
+  /* Hero главной (дашборд): тон и контур в духе хаба «Задачи» — мягче кромка, меньше «промо-карточки». */
+  .product-card-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--kodo-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.042) 0%,
+      rgba(14, 14, 18, 0.9) 44%,
+      rgba(8, 8, 11, 0.97) 100%
+    );
+    padding: 1.5rem;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.038) inset,
+      0 0 0 1px rgba(0, 0, 0, 0.35) inset,
+      0 16px 48px rgba(0, 0, 0, 0.32);
+  }
+
+  .product-card-hero::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba(96, 135, 194, 0.22),
+      rgba(162, 100, 157, 0.14),
+      rgba(255, 255, 255, 0.04)
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.3;
+  }
+
+  .product-card-hero::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    right: -18%;
+    bottom: -32%;
+    width: 58%;
+    height: 78%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96, 135, 194, 0.08) 0%, transparent 68%);
+    opacity: 0.55;
+  }
+
+  @media (min-width: 640px) {
+    .product-card-hero {
+      padding: 1.75rem 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .product-card-hero {
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  .product-card-hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .product-card-hero-inner .product-body {
+    max-width: min(40rem, 58ch);
+  }
+
+  /* Library / resource: то же семейство радиусов, спокойнее поверхность, чёткий hover */
+  .product-card-resource {
+    border-radius: var(--kodo-radius-md);
+    border: 1px solid var(--kodo-border-outer);
+    background: linear-gradient(180deg, var(--kodo-surface-top) 0%, rgba(10, 10, 14, 0.88) 100%);
+    padding: 1.125rem 1.25rem;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.022) inset;
+  }
+
+  @media (min-width: 640px) {
+    .product-card-resource {
+      padding: 1.25rem 1.375rem;
+    }
+  }
+
+  /* Signal / analysis: акцент слева, плотнее чем insight */
+  .product-card-signal {
+    border-radius: var(--kodo-radius-md);
+    border: 1px solid var(--kodo-border-outer);
+    border-left: 2px solid color-mix(in oklab, var(--kodo-accent-blue) 52%, transparent);
+    background: linear-gradient(90deg, rgba(96, 135, 194, 0.045) 0%, rgba(10, 10, 14, 0.9) 42%);
+    padding: 1.25rem 1.25rem 1.25rem 1.15rem;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.024) inset;
+  }
+
+  @media (min-width: 640px) {
+    .product-card-signal {
+      padding: 1.5rem 1.5rem 1.5rem 1.35rem;
+    }
+  }
+
+  .product-workspace-shell {
+    position: relative;
+    border-radius: var(--kodo-radius-lg);
+    border: 1px solid var(--kodo-border-outer);
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.96) 0%, rgba(8, 8, 11, 0.985) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.028),
+      0 0 0 1px rgba(0, 0, 0, 0.34) inset,
+      0 12px 34px rgba(0, 0, 0, 0.28);
+  }
+
+  .product-workspace-shell::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0.18;
+    background: radial-gradient(80% 55% at 50% 0%, rgba(96, 135, 194, 0.065), transparent 58%);
+  }
+
+  .product-insight {
+    border-radius: var(--kodo-radius-md);
+    border: 1px solid var(--kodo-border-outer);
+    background: color-mix(in oklab, var(--kodo-surface) 28%, transparent);
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.022) inset;
+  }
+
+  @media (min-width: 640px) {
+    .product-insight {
+      padding: 1.5rem;
+    }
+  }
+
+  /* Лендинг: три редакционных карточки «О нас» — тихий вход */
+  .about-card-enter {
+    animation: about-card-enter 0.52s cubic-bezier(0.33, 0, 0.2, 1) both;
+  }
+
+  .about-card-enter-delay-1 {
+    animation-delay: 70ms;
+  }
+
+  .about-card-enter-delay-2 {
+    animation-delay: 130ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about-card-enter,
+    .about-card-enter-delay-1,
+    .about-card-enter-delay-2 {
+      animation: none;
+    }
+  }
+}
+
+@keyframes about-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

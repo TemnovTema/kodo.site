@@ -1,0 +1,18 @@
+import { AppShell } from "@/components/layout/AppShell";
+import { CodingTaskDetailView } from "@/components/tasks/CodingTaskDetailView";
+import { STARTER_TASKS } from "@/data/taskFormats";
+
+export function generateStaticParams() {
+  return STARTER_TASKS["fix-code"].map((t) => ({ taskId: t.id }));
+}
+
+type Props = { params: Promise<{ taskId: string }> };
+
+export default async function FixCodeTaskDetailPage({ params }: Props) {
+  const { taskId } = await params;
+  return (
+    <AppShell>
+      <CodingTaskDetailView format="fix-code" taskId={taskId} />
+    </AppShell>
+  );
+}
